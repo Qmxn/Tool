@@ -9,5 +9,9 @@
 (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.trip\.my\.recommendcard\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 (?i)^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.fliggy\.recommend\.common\.guess\.tab\.feeds\/ data-type=text data="{}" status-code=200 header="Content-Type:application/json"
 
+[Script]
+body_rewrite_19 = type=http-response, pattern=#^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.fliggy\.ssif\.pattern\.home\/, script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/scripts/body-rewrite.js, requires-body=true, max-size=-1, timeout=30, argument=[["json-del",["data.global.s_vertical_homepage_ai_ask_float","data.global.s_vertical_homepage_searchbar_h5_double11","data.global.s_vertical_homepage_h5_poplayer"]]]
+body_rewrite_27 = type=http-response, pattern=#^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.trip\.my\.myzonemiscnew\/, script-path=https://raw.githubusercontent.com/Script-Hub-Org/Script-Hub/main/scripts/body-rewrite.js, requires-body=true, max-size=-1, timeout=30, argument=[["json-del",["data.newData.myWallet.iconList","data.newData.freshZoneV2.couponList"]]]
+
 [MITM]
 hostname = %APPEND% acs.m.taobao.com

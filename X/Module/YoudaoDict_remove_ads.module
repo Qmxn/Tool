@@ -2,6 +2,9 @@
 #!desc=移除开屏广告、弹窗广告、右上角推广。
 #!icon=https://github.com/Qmxn/Tool/raw/X/icon/icon/XD.png
 
+[Rule]
+DOMAIN,ad-sdk-config.youdao.com,REJECT
+
 [Body Rewrite]
 http-response-jq (?i)^https:\/\/dict\.youdao\.com\/homepage\/toolbar\/get\/ 'delpaths([["data","vipTag"]])'
 

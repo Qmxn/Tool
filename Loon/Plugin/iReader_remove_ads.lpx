@@ -13,7 +13,7 @@ request if ${url} ~= /^https:\/\/(webboot\.zhangyue\.com|ih2\.ireader\.com)\/zyb
 response if ${url} ~= /^https:\/\/(webboot\.zhangyue\.com|ih2\.ireader\.com)\/bookstore\/read\/visual\/channel\/list\?/i then response.json.jq(".body.list |= map(select(.id | contains(\"ad_\") | not))")
 request if ${url} ~= /^https:\/\/(webboot\.zhangyue\.com|ih2\.ireader\.com)\/zyapi\/bookstore\/user\/mytab\?/i then reject_dict(200)
 request if ${url} ~= /^https:\/\/(webboot\.zhangyue\.com|ih2\.ireader\.com)\/zyboot\/activity\/mytab\?/i then reject_dict(200)
-request if ${url} ~= /https:\/\/(webboot\.zhangyue\.com|ih2\.ireader\.com)\/zyam\/app\/app\.php\?/i then reject_dict(200)
+request if ${url} ~= /^https:\/\/(webboot\.zhangyue\.com|ih2\.ireader\.com)\/zyam\/app\/app\.php\?/i then reject_dict(200)
 
 [MitM]
 hostname=webboot.zhangyue.com, ih2.ireader.com
